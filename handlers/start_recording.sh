@@ -37,6 +37,13 @@ output_path="$RECORDINGS_DIR/${filename}.mp4"
 # Fall back to :0 when DISPLAY is unset.
 display="${DISPLAY:-:0}"
 
+# Remove any same-named leftover first so the "is the output growing?" check
+# below reflects only THIS capture. ffmpeg opens its input (the display) before
+# it truncates the output, so a failed capture (bad display) dies without ever
+# touching the file — a pre-existing clip of the same name would otherwise be
+# mistaken for live frames and report a false "Recording started".
+rm -f "$output_path"
+
 # Start ffmpeg in the background, keeping its stderr (the only place ffmpeg
 # logs) so we can surface the real error if the capture never starts.
 ffmpeg -f x11grab -framerate 10 -video_size 1920x1080 -i "$display" \
