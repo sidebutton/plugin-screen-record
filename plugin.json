@@ -1,11 +1,11 @@
 {
   "name": "screen-record",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Screen recording via ffmpeg x11grab — start, stop, and list recordings on the agent VM",
   "tools": [
     {
       "name": "start_recording",
-      "description": "Start an ffmpeg x11grab screen recording on DISPLAY :1. Returns the output file path.",
+      "description": "Start an ffmpeg x11grab screen recording of the active X display (the inherited $DISPLAY, falling back to :0). Returns the output file path.",
       "inputSchema": {
         "type": "object",
         "properties": {

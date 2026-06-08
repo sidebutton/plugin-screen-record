@@ -6,7 +6,7 @@ SideButton plugin for screen recording on Linux agent VMs via ffmpeg x11grab.
 
 ### `start_recording`
 
-Start an ffmpeg x11grab screen recording on DISPLAY :1.
+Start an ffmpeg x11grab screen recording of the active X display (the inherited `$DISPLAY`, falling back to `:0`).
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
@@ -28,7 +28,7 @@ List all screen recordings in `~/.sidebutton/recordings/` with file sizes and ti
 
 - Linux with X11 (designed for agent VMs)
 - `ffmpeg` with x11grab support
-- Display `:1` active (configurable in `handlers/start_recording.sh`)
+- An active X display — the recorder captures the inherited `$DISPLAY` (falling back to `:0`)
 
 ## Recording Specs
 
